@@ -15,7 +15,6 @@ def hash_password(password: str):
     
     password_hash = pwd_context.hash(password)
     return password_hash
-
 def verify_password(password: str, hashed_password: str):
     
     password_verify = pwd_context.verify(password, hashed_password)
@@ -23,9 +22,30 @@ def verify_password(password: str, hashed_password: str):
 
 def create_access_token(data: dict):
     
+    data["type"] = "access"
     data["exp"] = datetime.utcnow() + timedelta(minutes=30)
     token = jwt.encode(data, settings.SECRET_KEY, algorithm="HS256")
     return token
+
+def refresh_token(data: dict):
+
+    data["type"] = "refresh"
+    data["exp"] = datetime.utcnow() + timedelta(days=7)
+    token = jwt.encode(data, settings.SECRET_KEY, algorithm="HS256")
+    return token
+
+def verify_refresh(token: str):
+
+    try:
+
+        payload = jwt.decode(token, settings.SECRET_KEY, algorithms=["HS256"])
+
+    except:
+        raise HTTPException(status_code=401, detail="Token Invalido")
+    
+    if payload["type"] != "refresh":
+        raise HTTPException(status_code=401, detail="Token Invalido")
+    return payload
 
 def get_current_user(session: Session = Depends(get_session), token: str = Depends(oauth2_scheme)):
     

@@ -29,3 +29,6 @@ class UserLogin(SQLModel):
     password: str = Field(min_length=8)
     
 
+class TokenRefresh(SQLModel):
+
+    refresh_token: str

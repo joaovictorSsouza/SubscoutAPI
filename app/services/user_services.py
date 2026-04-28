@@ -36,8 +36,9 @@ def login_user(session: Session, email: str, password: str):
     else:
         if verify_password(password, user.password_hash) == True:
 
-            token = create_access_token({"sub": str(user.user_id)})
-            return {"access_token": token, "token_type": "bearer"}
+            token_access = create_access_token({"sub": str(user.user_id)})
+            token_refresh = refresh_token({"sub": str(user.user_id)})
+            return {"access_token": token_access, "token_type": "bearer", "refresh_token": token_refresh}
         
         else:
              

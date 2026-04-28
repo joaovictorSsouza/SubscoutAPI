@@ -5,6 +5,7 @@ from app.database import get_session
 from app.services.user_services import *
 from typing import List
 from fastapi.security import OAuth2PasswordRequestForm
+from app.core.security import create_access_token
 
 router = APIRouter()
 
@@ -35,3 +36,17 @@ def login_user_router(from_data: OAuth2PasswordRequestForm = Depends(), session:
     user= login_user(session=session, email= from_data.username, password= from_data.password)
 
     return user
+
+
+@router.post("/refresh", response_model=dict)
+def login_refresh_router(token_data: TokenRefresh, session: Session = Depends(get_session)):
+
+    user_refresh = verify_refresh(token_data.refresh_token)
+    token = create_access_token({"sub": user_refresh["sub"]})
+
+    return {"access_token": token, "token_type": "bearer"}
+
+
+
+
+    
