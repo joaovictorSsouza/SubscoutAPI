@@ -1,0 +1,15 @@
+from sqlmodel import create_engine, Session
+from .core.config import settings
+
+
+engine = create_engine(
+    settings.DB_URL,
+    echo=settings.DEBUG,
+    pool_pre_ping=True
+)
+
+def get_session():
+
+    with Session(engine) as session:
+        yield session
+        
