@@ -47,7 +47,7 @@ Python 3.11+
 PostgreSQL running locally or via Docker
 
 1. Clone the repository
-   bashgit clone https://github.com/YOUR_USERNAME/SubscoutAPI.git
+   bashgit clone https://github.com/joaovictorSsouza/SubscoutAPI.git
    cd SubscoutAPI
 2. Create and activate a virtual environment
    bashpython -m venv venv
